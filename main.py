@@ -35,6 +35,9 @@ def main() -> int:
     if not 1 <= len(written) <= 200 or not written.strip():
         print("entry.txt outside the 1-200 character gate", file=sys.stderr)
         return 1
+    if "\n" in written or "\r" in written:
+        print("entry.txt must stay a single line", file=sys.stderr)
+        return 1
     print(written)
     return 0
 
